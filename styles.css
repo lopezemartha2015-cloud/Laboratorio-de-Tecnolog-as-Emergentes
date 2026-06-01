@@ -1,0 +1,3010 @@
+:root {
+  --paper: #ecddc2;
+  --paper-light: #fff8e9;
+  --ink: #544438;
+  --olive: #536144;
+  --glow: rgba(255, 245, 218, 0.72);
+  --ease-dock: cubic-bezier(0.18, 0.9, 0.28, 1.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at 50% 38%, #fff9ed 0 13%, transparent 50%),
+    radial-gradient(circle at 48% 52%, #f0e4cf 0, #ddceb4 50%, #bda98b 100%);
+}
+
+.experience {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: clamp(0.7rem, 2vw, 1.45rem);
+}
+
+.instruction {
+  margin: 0;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 238, 0.63);
+  color: rgba(84, 68, 56, 0.78);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  backdrop-filter: blur(6px);
+  font-size: clamp(0.72rem, 1.2vw, 0.84rem);
+  letter-spacing: 0.035em;
+  text-align: center;
+}
+
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(90vw, calc(92svh * 0.75), 650px);
+  aspect-ratio: 3 / 4;
+  background:
+    radial-gradient(
+      ellipse at 50% 44%,
+      rgba(255, 247, 231, 0.38),
+      transparent 48%
+    ),
+    linear-gradient(125deg, #eedfc4, #ead8b8 52%, #e8d5b5);
+  box-shadow:
+    0 2px 2px rgba(64, 49, 34, 0.09),
+    0 22px 48px rgba(64, 49, 34, 0.23),
+    0 46px 88px rgba(64, 49, 34, 0.14);
+}
+
+.screen-reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.paper-noise {
+  position: absolute;
+  z-index: 80;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(
+      circle at 14% 22%,
+      rgba(79, 58, 37, 0.14) 0 0.7px,
+      transparent 0.9px
+    ),
+    radial-gradient(
+      circle at 72% 63%,
+      rgba(79, 58, 37, 0.12) 0 0.7px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 46% 84%,
+      rgba(255, 249, 233, 0.72) 0 0.8px,
+      transparent 1px
+    );
+  background-size:
+    5px 5px,
+    7px 7px,
+    8px 8px;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: center;
+}
+
+.base-layer,
+.main-piece {
+  position: absolute;
+}
+
+.base-layer {
+  pointer-events: none;
+}
+
+.interactive-static,
+.main-piece,
+.flower {
+  --mag: 1;
+  --lift: 0px;
+  --highlight: 0;
+  transform: translate3d(0, var(--lift), 0) scale(var(--mag));
+  transition:
+    transform 180ms var(--ease-dock),
+    filter 190ms ease;
+  will-change: transform, filter;
+}
+
+.interactive-static {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.interactive-static::after,
+.main-piece::after,
+.flower::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 16%;
+  opacity: calc(var(--highlight) * 0.58);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 67%);
+  transition: opacity 150ms ease;
+}
+
+.oval {
+  z-index: 1;
+  left: 13.5%;
+  top: 16.3%;
+  width: 76.55%;
+  opacity: 0.96;
+}
+
+.vine {
+  z-index: 4;
+  width: 32.55%;
+  top: 9.9%;
+  transform-origin: center;
+}
+
+.vine-left {
+  left: -6.25%;
+}
+
+.vine-right {
+  left: auto;
+  right: -8.8%;
+  width: 36%;
+  transform-origin: right center;
+}
+
+.top-peonies {
+  z-index: 9;
+  left: -1.9%;
+  top: -4.05%;
+  width: 47.45%;
+}
+.top-lilies {
+  z-index: 9;
+  right: 0;
+  left: auto;
+  top: -9.75%;
+  width: 57.05%;
+}
+.top-orchids {
+  z-index: 11;
+  left: 20.67%;
+  top: -4.05%;
+  width: 61.82%;
+}
+.bottom-left {
+  z-index: 10;
+  left: -2.2%;
+  top: 68.2%;
+  width: 56.5%;
+}
+.bottom-lotus {
+  z-index: 12;
+  left: 28.5%;
+  top: 66.8%;
+  width: 40%;
+}
+.bottom-right {
+  z-index: 11;
+  right: 2.65%;
+  left: auto;
+  top: 68.9%;
+  width: 54%;
+}
+
+.main-piece {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 30;
+}
+.main-piece:focus-visible,
+.flower:focus-visible,
+.interactive-static:focus-visible {
+  outline: 2px solid rgba(83, 97, 68, 0.7);
+  outline-offset: 4px;
+}
+
+.reaction {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.reaction.is-tapped {
+  animation: tap-response 370ms var(--ease-dock);
+}
+
+/* The central hummingbird was removed: the bird now exists only as the cursor. */
+.title {
+  left: 33.3%;
+  top: 49.2%;
+  width: 33.4%;
+  transform-origin: center;
+}
+
+/* Individual flower overlays: invisible at rest, revealed only near the cursor.
+   The original clean composition remains below them, so placement never breaks. */
+.individual-flowers {
+  position: absolute;
+  z-index: 24;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flower.edge-right {
+  /* Right-edge blooms are aligned to the inner margin and magnify inward. */
+  transform-origin: 100% center;
+}
+
+.flower {
+  --show: 0;
+  --idle-delay: 0s;
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flower .reaction {
+  filter: drop-shadow(0 1px 1px rgba(77, 52, 35, 0.12));
+}
+
+.flower-image {
+  opacity: var(--show);
+  filter: saturate(1.02)
+    drop-shadow(0 4px 7px rgba(70, 43, 28, calc(var(--show) * 0.16)));
+  animation: isolated-drift var(--duration, 6.5s) ease-in-out var(--idle-delay)
+    infinite;
+  transition:
+    opacity 150ms ease,
+    filter 180ms ease;
+}
+
+.flower.is-glitching .flower-image,
+.flower:focus-visible .flower-image {
+  opacity: 1;
+}
+
+/* Detailed blurred + pixelated glitch */
+.is-glitching {
+  z-index: 70 !important;
+  filter: contrast(1.16) saturate(1.16);
+}
+
+.is-glitching .pixel-source,
+.is-glitching .flower-image {
+  opacity: 1;
+  animation: source-corruption 1260ms steps(3, end) forwards;
+}
+
+.pixel-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-main {
+  z-index: 7;
+  opacity: 0.92;
+  filter: blur(0.42px) contrast(1.16) saturate(1.18);
+  animation: pixel-break 1260ms steps(3, end) forwards;
+}
+
+.pixel-shift {
+  z-index: 8;
+  opacity: 0.34;
+  mix-blend-mode: multiply;
+  filter: blur(1.2px) contrast(1.28) hue-rotate(-16deg) saturate(1.42);
+  animation: pixel-shift 1260ms steps(4, end) forwards;
+}
+
+.glitch-scanlines {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgba(75, 56, 38, 0.19) 4px,
+    transparent 5px 8px
+  );
+  animation: scanline-failure 1260ms steps(4, end) forwards;
+}
+
+.glitch-block {
+  position: absolute;
+  z-index: 10;
+  height: var(--block-height);
+  top: var(--block-top);
+  left: -4%;
+  width: 108%;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: rgba(236, 219, 188, 0.22);
+  filter: blur(0.75px);
+  transform: translateX(var(--block-shift));
+  animation: block-failure 1260ms steps(4, end) forwards;
+}
+
+.failure-notice {
+  position: absolute;
+  z-index: 72;
+  left: 50%;
+  bottom: 2.2%;
+  translate: -50% 0;
+  max-width: 90%;
+  padding: 0.35rem 0.62rem;
+  border: 1px solid rgba(101, 68, 52, 0.23);
+  border-radius: 999px;
+  color: rgba(76, 54, 41, 0.85);
+  background: rgba(252, 240, 220, 0.8);
+  opacity: 0;
+  pointer-events: none;
+  font:
+    600 clamp(0.58rem, 1.1vw, 0.72rem)/1.1 "Courier New",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.failure-notice span {
+  color: #a84940;
+}
+.failure-notice.visible {
+  animation: notice-glitch 2.45s steps(2, end) forwards;
+}
+.poster.system-failure {
+  animation: poster-glitch 620ms steps(2, end);
+}
+
+/* The only hummingbird in the composition is now the visible mouse pointer. */
+.bird-cursor {
+  --cursor-scale: 1;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: clamp(118px, 13vw, 166px);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(1px, -48%) scale(var(--cursor-scale));
+  transform-origin: 3% 50%;
+  transition:
+    opacity 130ms ease,
+    filter 170ms ease,
+    transform 130ms ease;
+  will-change: left, top, transform;
+}
+.bird-cursor.visible {
+  opacity: 1;
+}
+.cursor-reaction {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 36% 52%;
+}
+.cursor-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 7px 10px rgba(61, 43, 28, 0.2));
+  animation: cursor-hover 900ms ease-in-out infinite alternate;
+}
+.bird-cursor.is-pecking {
+  --cursor-scale: 0.92;
+}
+.bird-cursor.near-right:not(.is-dead) {
+  transform: translate(-101%, -48%) scaleX(-1) scale(var(--cursor-scale));
+  transform-origin: 97% 50%;
+}
+
+/* Cursor death sequence activated by the triple-click glitch. */
+.bird-cursor.is-dead {
+  opacity: 1;
+  filter: grayscale(0.15);
+}
+.bird-cursor.is-dead .cursor-image {
+  animation: cursor-death 2.4s cubic-bezier(0.34, 0.02, 0.3, 1) forwards;
+}
+.bird-cursor.is-dead .cursor-reaction::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  top: 48%;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 215, 0.84),
+    transparent 68%
+  );
+  animation: bird-signal-out 820ms ease-out forwards;
+}
+.bird-cursor.is-returning .cursor-image {
+  animation: cursor-respawn 740ms cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+}
+.bird-cursor .pixel-overlay {
+  z-index: 3;
+}
+.bird-cursor .glitch-scanlines,
+.bird-cursor .glitch-block {
+  z-index: 4;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.cursor-bird-enabled,
+  body.cursor-bird-enabled .poster,
+  body.cursor-bird-enabled .poster *,
+  body.cursor-bird-enabled .instruction,
+  body.cursor-bird-enabled .music-toggle {
+    cursor: none !important;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .bird-cursor {
+    display: none;
+  }
+}
+
+.click-flash {
+  position: absolute;
+  z-index: 74;
+  width: 1rem;
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 230, 0.95),
+    rgba(255, 249, 230, 0) 68%
+  );
+  transform: translate(-50%, -50%) scale(0.1);
+}
+.click-flash.visible {
+  animation: spark 430ms ease-out forwards;
+}
+
+/* Idle movement */
+.breathe {
+  animation: breathe 9s ease-in-out infinite;
+}
+.vine-sway {
+  animation: vine-sway 9.5s ease-in-out infinite;
+  transform-origin: 70% 50%;
+}
+.vine-sway-mirror {
+  animation: vine-sway-mirror 10.2s ease-in-out infinite;
+  transform-origin: 30% 50%;
+}
+.drift-one {
+  animation: drift-one 7.6s ease-in-out infinite;
+}
+.drift-two {
+  animation: drift-two 8.4s ease-in-out infinite;
+}
+.drift-three {
+  animation: drift-three 9.2s ease-in-out infinite;
+}
+.bird-hover {
+  animation: bird-hover 3.8s ease-in-out infinite;
+}
+.title-breathe {
+  animation: title-breathe 7s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.91;
+  }
+  50% {
+    transform: scale(1.018);
+    opacity: 1;
+  }
+}
+@keyframes vine-sway {
+  0%,
+  100% {
+    transform: rotate(-0.45deg) translateY(0);
+  }
+  50% {
+    transform: rotate(0.55deg) translateY(-0.45%);
+  }
+}
+@keyframes vine-sway-mirror {
+  0%,
+  100% {
+    transform: scaleX(-1) rotate(-0.45deg) translateY(0);
+  }
+  50% {
+    transform: scaleX(-1) rotate(0.55deg) translateY(-0.45%);
+  }
+}
+@keyframes drift-one {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.18deg);
+  }
+  50% {
+    transform: translateY(-1.25%) rotate(0.52deg);
+  }
+}
+@keyframes drift-two {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0.12deg);
+  }
+  50% {
+    transform: translateY(-1.1%) rotate(-0.5deg);
+  }
+}
+@keyframes drift-three {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1.15%) scale(1.01);
+  }
+}
+@keyframes isolated-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4%) rotate(1.2deg);
+  }
+}
+@keyframes bird-hover {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-0.6deg);
+  }
+  42% {
+    transform: translate3d(0.9%, -3.4%, 0) rotate(1deg);
+  }
+  60% {
+    transform: translate3d(-0.4%, -2.5%, 0) rotate(0deg);
+  }
+}
+@keyframes title-breathe {
+  0%,
+  100% {
+    opacity: 0.94;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-1.4%);
+  }
+}
+@keyframes tap-response {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  42% {
+    transform: scale(1.075);
+    filter: brightness(1.13);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+@keyframes pixel-break {
+  0% {
+    opacity: 0;
+    filter: blur(0);
+    transform: translate(0);
+  }
+  9% {
+    opacity: 1;
+    transform: translate(1px, -1px);
+  }
+  33% {
+    opacity: 1;
+    filter: blur(0.45px) contrast(1.2);
+    transform: translate(-2px, 1px);
+  }
+  66% {
+    opacity: 0.86;
+    filter: blur(1px) contrast(1.38);
+    transform: translate(2px);
+  }
+  100% {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translate(0);
+  }
+}
+@keyframes bird-fall {
+  0% {
+    transform: translate(0) rotate(0deg);
+    filter: none;
+    opacity: 1;
+  }
+  12% {
+    transform: translate(-2%, 1%) rotate(-10deg);
+    filter: grayscale(0.3);
+  }
+  24% {
+    transform: translate(3%, 4%) rotate(22deg);
+    filter: grayscale(0.58);
+  }
+  42% {
+    transform: translate(2%, 18%) rotate(132deg);
+    filter: grayscale(0.92);
+  }
+  100% {
+    transform: translate(34%, 205%) rotate(196deg) scale(0.62);
+    filter: grayscale(1);
+    opacity: 0.1;
+  }
+}
+@keyframes bird-return {
+  from {
+    transform: translate(10%, 20%) rotate(22deg) scale(0.82);
+    opacity: 0;
+    filter: grayscale(1);
+  }
+  to {
+    transform: translate(0) rotate(0deg) scale(1);
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes poster-glitch {
+  0%,
+  100% {
+    filter: none;
+  }
+  20% {
+    filter: contrast(1.15) hue-rotate(3deg);
+    transform: translateX(0);
+  }
+  38% {
+    filter: contrast(1.26) saturate(1.18);
+    transform: translateX(-1px);
+  }
+  54% {
+    transform: translateX(1px);
+  }
+}
+@keyframes notice-glitch {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  8%,
+  62% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  68% {
+    opacity: 0.3;
+    transform: translateX(2px);
+  }
+  76% {
+    opacity: 1;
+    transform: translateX(-1px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  18% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(7);
+  }
+}
+
+@media (max-width: 520px) {
+  .instruction {
+    max-width: 94vw;
+  }
+}
+@keyframes source-corruption {
+  0% {
+    filter: none;
+    opacity: 1;
+  }
+  12% {
+    filter: blur(0.5px) contrast(1.08);
+    opacity: 0.88;
+  }
+  28% {
+    filter: blur(1.35px) contrast(1.28) saturate(1.3);
+    opacity: 0.68;
+  }
+  55% {
+    filter: blur(0.86px) contrast(1.16) grayscale(0.12);
+    opacity: 0.78;
+  }
+  100% {
+    filter: blur(2.1px) contrast(1.22);
+    opacity: 0;
+  }
+}
+@keyframes pixel-shift {
+  0% {
+    opacity: 0;
+    transform: translate(0);
+  }
+  12% {
+    opacity: 0.44;
+    transform: translate(-3px, 1px);
+  }
+  28% {
+    transform: translate(4px, -1px);
+  }
+  52% {
+    opacity: 0.3;
+    transform: translate(-5px, 1px);
+  }
+  78% {
+    opacity: 0.16;
+    transform: translate(3px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+}
+@keyframes scanline-failure {
+  0%,
+  9% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  18%,
+  55% {
+    opacity: 0.54;
+    transform: translateY(2px);
+  }
+  76% {
+    opacity: 0.28;
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes block-failure {
+  0%,
+  10% {
+    opacity: 0;
+  }
+  21%,
+  42% {
+    opacity: 0.86;
+  }
+  53% {
+    opacity: 0.42;
+    transform: translateX(calc(var(--block-shift) * -1));
+  }
+  74% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bird-signal-out {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  28% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+@keyframes cursor-hover {
+  to {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+}
+@keyframes cursor-corrupt {
+  0% {
+    opacity: 1;
+    filter: none;
+    transform: translate(0) rotate(0);
+  }
+  16% {
+    filter: blur(1px) grayscale(0.4);
+    transform: translate(-3px, 2px) rotate(-9deg);
+  }
+  42% {
+    filter: blur(2px) grayscale(1);
+    transform: translate(4px, 11px) rotate(36deg);
+    opacity: 0.78;
+  }
+  78% {
+    filter: blur(2.5px) grayscale(1);
+    transform: translate(0, 22px) rotate(88deg);
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: translate(0) rotate(0);
+  }
+}
+
+@keyframes cursor-death {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    filter: grayscale(0) brightness(1);
+    opacity: 1;
+  }
+  13% {
+    transform: translate3d(3px, -2px, 0) rotate(11deg);
+    filter: grayscale(0.6) brightness(0.9);
+  }
+  28% {
+    transform: translate3d(-4px, 10px, 0) rotate(64deg);
+    filter: grayscale(1) brightness(0.72);
+  }
+  72% {
+    transform: translate3d(6px, min(26vh, 190px), 0) rotate(154deg);
+    filter: grayscale(1) brightness(0.58);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate3d(9px, min(38vh, 270px), 0) rotate(196deg);
+    filter: grayscale(1) brightness(0.45);
+    opacity: 0;
+  }
+}
+@keyframes cursor-respawn {
+  0% {
+    transform: scale(0.18) rotate(-12deg);
+    opacity: 0;
+    filter: grayscale(1);
+  }
+  65% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+    filter: grayscale(0);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: grayscale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .reaction,
+  .pixel-overlay,
+  .failure-notice,
+  .poster {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .interactive-static,
+  .main-piece,
+  .flower {
+    transition-duration: 1ms;
+  }
+}
+
+/* CORRECCIÓN FINAL · LIANA DERECHA AL BORDE */
+
+.vine-right {
+  left: auto !important;
+  right: -14.5% !important;
+  top: 9.9% !important;
+  width: 42% !important;
+  transform-origin: right center !important;
+}
+
+.vine-right img,
+.vine-right .art {
+  transform-origin: center center !important;
+}
+
+.vine-sway-mirror {
+  animation: vine-sway-mirror 10.2s ease-in-out infinite !important;
+  transform-origin: center center !important;
+}
+
+/* CORRECCIÓN FINAL · LIANA IZQUIERDA AL BORDE */
+
+.vine-left {
+  left: -14.5% !important;
+  right: auto !important;
+  top: 9.9% !important;
+  width: 42% !important;
+  transform-origin: left center !important;
+}
+
+.vine-left img,
+.vine-left .art {
+  transform-origin: center center !important;
+}
+
+.vine-sway {
+  animation: vine-sway 9.5s ease-in-out infinite !important;
+  transform-origin: center center !important;
+}
+
+.flower {
+  transform: translate(-50%, -50%) translate3d(0, var(--lift), 0)
+    scale(var(--mag));
+  transition:
+    transform 180ms cubic-bezier(0.18, 0.9, 0.28, 1.28),
+    filter 180ms ease;
+  will-change: transform, filter;
+}
+
+.flower-image {
+  opacity: var(--show);
+  filter: saturate(calc(1.02 + (var(--show) * 0.16)))
+    brightness(calc(1 + (var(--show) * 0.05)))
+    drop-shadow(0 4px 7px rgba(70, 43, 28, calc(var(--show) * 0.22)));
+  transition:
+    opacity 150ms ease,
+    filter 180ms ease;
+}
+
+/* =========================================================
+   DOCK MACOS FINAL · FLOR POR FLOR
+   Pegar hasta el final del CSS
+========================================================= */
+
+/* Asegura que cada flor funcione como elemento independiente */
+.flower {
+  transform: translate(-50%, -50%)
+    translate3d(var(--dock-x, 0px), var(--dock-y, var(--lift, 0px)), 0)
+    scale(var(--dock-scale, var(--mag, 1))) rotate(var(--rot, 0deg)) !important;
+
+  transform-origin: center center !important;
+
+  transition:
+    transform 95ms cubic-bezier(0.16, 1.18, 0.22, 1.32),
+    filter 95ms ease,
+    opacity 95ms ease !important;
+
+  will-change: transform, filter, opacity !important;
+  z-index: var(--dock-z, 24) !important;
+  pointer-events: auto !important;
+}
+
+/* Imagen de cada flor */
+.flower img,
+.flower .art,
+.flower-image {
+  opacity: var(--dock-opacity, var(--show, 1)) !important;
+
+  filter: saturate(calc(1.02 + (var(--dock-power, 0) * 0.55)))
+    brightness(calc(1 + (var(--dock-power, 0) * 0.16)))
+    contrast(calc(1 + (var(--dock-power, 0) * 0.1)))
+    drop-shadow(
+      0 calc(5px + (var(--dock-power, 0) * 26px))
+        calc(8px + (var(--dock-power, 0) * 22px))
+        rgba(55, 38, 24, calc(0.1 + (var(--dock-power, 0) * 0.3)))
+    ) !important;
+
+  transition:
+    opacity 95ms ease,
+    filter 95ms ease !important;
+}
+
+/* Flor exacta sobre la que está el colibrí */
+.flower.is-dock-main {
+  z-index: 999 !important;
+}
+
+/* Flores cercanas, como el efecto de ola del Dock */
+.flower.is-dock-neighbor {
+  z-index: 800 !important;
+}
+
+/* Flores lejanas */
+.flower.is-dock-idle {
+  z-index: 24 !important;
+}
+
+/* =========================================================
+   ANIMACIÓN COQUETA EXTREMA · MÁS NOTORIA
+   Pegar hasta el final del CSS
+========================================================= */
+
+/* El cartel respira más fuerte */
+.poster,
+.poster-stage {
+  animation: posterCoquettePulseExtreme 5.5s ease-in-out infinite alternate !important;
+}
+
+/* Brillo diagonal más visible */
+.poster::after,
+.poster-stage::after {
+  opacity: 0.42 !important;
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(255, 255, 255, 0.5),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 23% 72%,
+      rgba(255, 211, 190, 0.36),
+      transparent 22%
+    ),
+    radial-gradient(
+      circle at 78% 35%,
+      rgba(255, 240, 204, 0.34),
+      transparent 18%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0 30%,
+      rgba(255, 255, 255, 0.38) 45%,
+      transparent 62% 100%
+    ) !important;
+  animation: posterLightSweepExtreme 4.6s ease-in-out infinite !important;
+}
+
+/* Óvalo central más vivo */
+.oval .art,
+.oval img {
+  animation: ovalDreamExtreme 5.8s ease-in-out infinite alternate !important;
+}
+
+/* Lianas más onduladas */
+.vine-left .art,
+.vine-left img {
+  animation: vineExtremeLeft 4.4s ease-in-out infinite alternate !important;
+  transform-origin: center center !important;
+}
+
+.vine-right .art,
+.vine-right img {
+  animation: vineExtremeRight 4.4s ease-in-out infinite alternate !important;
+  transform-origin: center center !important;
+}
+
+/* Grupos florales base más flotantes */
+.top-peonies .art,
+.top-lilies .art,
+.top-orchids .art,
+.bottom-left .art,
+.bottom-lotus .art,
+.bottom-right .art {
+  animation: floralGroupExtremeFloat var(--coquette-dur, 5.2s) ease-in-out
+    var(--coquette-delay, 0s) infinite alternate !important;
+  transform-origin: center center !important;
+}
+
+/* Flores individuales: movimiento notorio sin romper el dock */
+.flower .reaction,
+.flower img,
+.flower-image {
+  animation: flowerCoquetteExtreme var(--coquette-dur, 4.2s) ease-in-out
+    var(--coquette-delay, 0s) infinite alternate !important;
+  transform-origin: center center !important;
+}
+
+/* Flor principal con efecto de coqueteo más obvio */
+.flower.is-dock-main img,
+.flower.is-dock-main .flower-image,
+.flower.is-close img,
+.flower.is-close .flower-image {
+  animation: flowerMainExtremeFlirt 0.58s ease-in-out infinite alternate !important;
+}
+
+/* Flores vecinas bailan un poquito */
+.flower.is-dock-neighbor img,
+.flower.is-dock-neighbor .flower-image {
+  animation: flowerNeighborExtremeFlirt 0.95s ease-in-out infinite alternate !important;
+}
+
+/* Título con respiración más visible */
+.title .art,
+.title img {
+  animation: titleExtremeCoquette 3.2s ease-in-out infinite alternate !important;
+  filter: drop-shadow(0 5px 9px rgba(80, 55, 35, 0.18)) brightness(1.05)
+    saturate(1.04) !important;
+}
+
+/* Cursor colibrí más coqueto */
+.bird-cursor:not(.is-dead) {
+  animation: birdCursorExtremeGlow 0.85s ease-in-out infinite alternate !important;
+}
+
+.bird-cursor:not(.is-dead) .cursor-image,
+.bird-cursor:not(.is-dead) img {
+  animation: birdWingExtremeFlirt 0.38s ease-in-out infinite alternate !important;
+  transform-origin: 36% 52% !important;
+}
+
+/* Pétalos más notorios */
+.coquette-petal,
+.coquette-petal-xl {
+  position: absolute;
+  pointer-events: none;
+  z-index: 95;
+  will-change: transform, opacity;
+}
+
+.coquette-petal {
+  opacity: 0;
+  filter: blur(0.05px) drop-shadow(0 4px 5px rgba(90, 52, 40, 0.1)) !important;
+  animation: petalCoquetteFallExtreme var(--fall-dur, 10s) linear
+    var(--fall-delay, 0s) infinite !important;
+}
+
+.coquette-petal-xl {
+  width: var(--petal-size, 12px);
+  height: calc(var(--petal-size, 12px) * 0.58);
+  left: var(--x, 50%);
+  top: -12%;
+  border-radius: 80% 12% 80% 12%;
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      rgba(255, 248, 235, 0.86),
+      transparent 42%
+    ),
+    rgba(226, 128, 122, 0.58);
+  opacity: 0;
+  filter: blur(0.08px) drop-shadow(0 5px 8px rgba(90, 52, 40, 0.14));
+  transform: rotate(var(--r, 0deg));
+  animation: petalCoquetteFallExtreme var(--fall-dur, 10s) linear
+    var(--fall-delay, 0s) infinite;
+}
+
+/* Sparkles más presentes */
+.coquette-sparkle,
+.coquette-sparkle-xl {
+  position: absolute;
+  pointer-events: none;
+  z-index: 96;
+  will-change: transform, opacity;
+}
+
+.coquette-sparkle-xl {
+  width: var(--spark-size, 6px);
+  aspect-ratio: 1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  border-radius: 50%;
+  background: rgba(255, 248, 220, 0.9);
+  box-shadow:
+    0 0 8px rgba(255, 241, 205, 0.9),
+    0 0 18px rgba(255, 222, 176, 0.5),
+    0 0 28px rgba(255, 222, 176, 0.22);
+  opacity: 0;
+  animation: sparkleExtreme var(--spark-dur, 2.4s) ease-in-out
+    var(--spark-delay, 0s) infinite;
+}
+
+/* =========================
+   KEYFRAMES EXTREMOS
+========================= */
+
+@keyframes posterCoquettePulseExtreme {
+  0% {
+    filter: saturate(1) brightness(1);
+    transform: scale(1);
+  }
+
+  100% {
+    filter: saturate(1.08) brightness(1.035);
+    transform: scale(1.006);
+  }
+}
+
+@keyframes posterLightSweepExtreme {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateX(-16%) scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: translateX(16%) scale(1.04);
+  }
+}
+
+@keyframes ovalDreamExtreme {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 0.9;
+    filter: brightness(1);
+  }
+
+  100% {
+    transform: scale(1.045) translateY(-5px);
+    opacity: 1;
+    filter: brightness(1.06);
+  }
+}
+
+@keyframes vineExtremeLeft {
+  0% {
+    transform: translateY(0) rotate(-2.2deg) scale(1);
+  }
+
+  100% {
+    transform: translateY(-2.8%) rotate(2.2deg) scale(1.035);
+  }
+}
+
+@keyframes vineExtremeRight {
+  0% {
+    transform: translateY(0) rotate(2.2deg) scale(1);
+  }
+
+  100% {
+    transform: translateY(-2.8%) rotate(-2.2deg) scale(1.035);
+  }
+}
+
+@keyframes floralGroupExtremeFloat {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg) scale(1);
+    filter: brightness(1) saturate(1);
+  }
+
+  100% {
+    transform: translate3d(0, -3.8%, 0) rotate(1.2deg) scale(1.045);
+    filter: brightness(1.07) saturate(1.08);
+  }
+}
+
+@keyframes flowerCoquetteExtreme {
+  0% {
+    transform: translateY(0) rotate(-1.8deg) scale(1);
+  }
+
+  100% {
+    transform: translateY(-7%) rotate(1.8deg) scale(1.075);
+  }
+}
+
+@keyframes flowerMainExtremeFlirt {
+  0% {
+    transform: translateY(-3%) rotate(-4deg) scale(1.02);
+    filter: brightness(1.08) saturate(1.16);
+  }
+
+  100% {
+    transform: translateY(-12%) rotate(4deg) scale(1.18);
+    filter: brightness(1.22) saturate(1.34);
+  }
+}
+
+@keyframes flowerNeighborExtremeFlirt {
+  0% {
+    transform: translateY(-1%) rotate(-2.3deg) scale(1);
+  }
+
+  100% {
+    transform: translateY(-7%) rotate(2.3deg) scale(1.09);
+  }
+}
+
+@keyframes titleExtremeCoquette {
+  0% {
+    transform: translateY(0) scale(1) rotate(-0.4deg);
+    opacity: 0.92;
+  }
+
+  100% {
+    transform: translateY(-8px) scale(1.055) rotate(0.4deg);
+    opacity: 1;
+  }
+}
+
+@keyframes birdCursorExtremeGlow {
+  0% {
+    filter: drop-shadow(0 8px 9px rgba(49, 34, 22, 0.2)) brightness(1);
+  }
+
+  100% {
+    filter: drop-shadow(0 16px 18px rgba(49, 34, 22, 0.34)) brightness(1.14)
+      saturate(1.16);
+  }
+}
+
+@keyframes birdWingExtremeFlirt {
+  0% {
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+
+  100% {
+    transform: translateY(-8px) rotate(4deg) scale(1.055);
+  }
+}
+
+@keyframes petalCoquetteFallExtreme {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(var(--r, 0deg)) scale(0.65);
+  }
+
+  10% {
+    opacity: 0.85;
+  }
+
+  50% {
+    opacity: 0.72;
+    transform: translate3d(calc(var(--drift-x, 80px) * 0.45), 52vh, 0)
+      rotate(calc(var(--r, 0deg) + 240deg)) scale(1.05);
+  }
+
+  86% {
+    opacity: 0.48;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 80px), 118vh, 0)
+      rotate(calc(var(--r, 0deg) + 620deg)) scale(0.8);
+  }
+}
+
+@keyframes sparkleExtreme {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.7) rotate(140deg);
+  }
+
+  60% {
+    opacity: 0.45;
+    transform: scale(0.82) rotate(220deg);
+  }
+}
+
+/* =========================================================
+   FINAL · INTRO CAPULLOS CON IMAGEN
+   3s capullos → 3s florecimiento → experiencia realista
+   PEGAR HASTA EL FINAL DEL CSS
+========================================================= */
+
+.poster,
+.poster-stage {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Oculta visualmente intros viejas si quedaron pegadas */
+.nouveau-bud-layer,
+.css-bud-layer,
+.v3-bud-layer,
+.v4-bud-layer,
+.nouveau-bloom-flash,
+.css-bloom-flash,
+.v3-realism-flash,
+.v4-realism-flash,
+.bud-intro-overlay,
+.v3-nouveau-blocker,
+.v4-nouveau-blocker,
+.nouveau-bud-blocker,
+.nouveau-sketch-blocker {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Bloquea interacción durante la intro */
+.final-bud-blocker {
+  position: absolute;
+  inset: 0;
+  z-index: 30000;
+  pointer-events: auto;
+  background: transparent;
+}
+
+/* Overlay con la imagen de capullos */
+.final-bud-image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 29900;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+  background: #efe6d5;
+}
+
+.final-bud-image-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform-origin: center center;
+  filter: sepia(0.06) saturate(1.02) brightness(1.02) contrast(0.98);
+  animation:
+    finalBudIdleFloat 3s ease-in-out infinite alternate,
+    finalBudSoftPulse 3s ease-in-out infinite alternate;
+}
+
+/* Luz suave encima de la imagen inicial */
+.final-bud-image-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.38;
+  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(255, 255, 255, 0.46),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 238, 215, 0.26),
+      transparent 45%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0 34%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 66% 100%
+    );
+  animation: finalBudLightSweep 3s ease-in-out infinite;
+}
+
+/* Textura de papel encima */
+.final-bud-image-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(
+      circle at 18% 30%,
+      rgba(75, 56, 38, 0.16) 0 0.7px,
+      transparent 0.9px
+    ),
+    radial-gradient(
+      circle at 72% 64%,
+      rgba(75, 56, 38, 0.12) 0 0.7px,
+      transparent 1px
+    );
+  background-size:
+    6px 6px,
+    8px 8px;
+}
+
+/* Mientras está la intro no hay interacción */
+.poster.final-bud-intro [data-interactive],
+.poster.final-bud-intro .flower,
+.poster-stage.final-bud-intro [data-interactive],
+.poster-stage.final-bud-intro .flower {
+  pointer-events: none !important;
+}
+
+/* El overlay se desvanece al florecer */
+.poster.final-bud-blooming .final-bud-image-overlay,
+.poster-stage.final-bud-blooming .final-bud-image-overlay {
+  animation: finalBudOverlayBloomOut 3s cubic-bezier(0.18, 0.95, 0.2, 1)
+    forwards !important;
+}
+
+.poster.final-bud-blooming .final-bud-image-overlay img,
+.poster-stage.final-bud-blooming .final-bud-image-overlay img {
+  animation: finalBudImageBloomOut 3s cubic-bezier(0.18, 0.95, 0.2, 1) forwards !important;
+}
+
+/* Flash de transición */
+.final-bloom-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 29850;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 248, 224, 0.9),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 25% 70%,
+      rgba(255, 210, 190, 0.38),
+      transparent 24%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0 32%,
+      rgba(255, 255, 255, 0.66) 48%,
+      transparent 66% 100%
+    );
+}
+
+.poster.final-bud-blooming .final-bloom-flash,
+.poster-stage.final-bud-blooming .final-bloom-flash {
+  animation: finalRealismFlash 2.4s ease-out forwards !important;
+}
+
+/* Florecimiento en todos los elementos reales */
+.poster.final-bud-blooming .base-layer,
+.poster.final-bud-blooming .main-piece,
+.poster.final-bud-blooming .flower,
+.poster-stage.final-bud-blooming .base-layer,
+.poster-stage.final-bud-blooming .main-piece,
+.poster-stage.final-bud-blooming .flower {
+  animation: finalRealisticElementReveal 3s cubic-bezier(0.18, 0.95, 0.2, 1)
+    var(--final-bloom-delay, 0s) forwards !important;
+}
+
+/* Pop interno de flores, lianas, título y grupos */
+.poster.final-bud-blooming .base-layer .art,
+.poster.final-bud-blooming .main-piece .art,
+.poster.final-bud-blooming .flower img,
+.poster.final-bud-blooming .flower-image,
+.poster-stage.final-bud-blooming .base-layer .art,
+.poster-stage.final-bud-blooming .main-piece .art,
+.poster-stage.final-bud-blooming .flower img,
+.poster-stage.final-bud-blooming .flower-image {
+  animation: finalRealisticBloomPop 3s cubic-bezier(0.18, 0.95, 0.2, 1)
+    var(--final-bloom-delay, 0s) forwards !important;
+}
+
+/* Al terminar, todo vuelve a estar interactivo */
+.poster.final-bud-ready [data-interactive],
+.poster.final-bud-ready .flower,
+.poster-stage.final-bud-ready [data-interactive],
+.poster-stage.final-bud-ready .flower {
+  pointer-events: auto !important;
+}
+
+/* =========================
+   KEYFRAMES
+========================= */
+
+@keyframes finalBudIdleFloat {
+  0% {
+    transform: translateY(0) scale(1) rotate(-0.18deg);
+  }
+
+  100% {
+    transform: translateY(-1.2%) scale(1.014) rotate(0.18deg);
+  }
+}
+
+@keyframes finalBudSoftPulse {
+  0% {
+    filter: sepia(0.06) saturate(1) brightness(1.01) contrast(0.98);
+  }
+
+  100% {
+    filter: sepia(0.08) saturate(1.08) brightness(1.06) contrast(1.02);
+  }
+}
+
+@keyframes finalBudLightSweep {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: translateX(-9%) scale(1);
+  }
+
+  50% {
+    opacity: 0.48;
+    transform: translateX(9%) scale(1.04);
+  }
+}
+
+@keyframes finalBudOverlayBloomOut {
+  0% {
+    opacity: 1;
+  }
+
+  45% {
+    opacity: 0.92;
+  }
+
+  72% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes finalBudImageBloomOut {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: blur(0) saturate(1.02) brightness(1.02);
+  }
+
+  30% {
+    transform: scale(1.035) rotate(0.15deg);
+    filter: blur(0.4px) saturate(1.1) brightness(1.1);
+  }
+
+  62% {
+    transform: scale(1.075) rotate(-0.15deg);
+    filter: blur(3px) saturate(1.22) brightness(1.2);
+  }
+
+  100% {
+    transform: scale(1.13) rotate(0deg);
+    filter: blur(16px) saturate(1.32) brightness(1.32);
+  }
+}
+
+@keyframes finalRealismFlash {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  38% {
+    opacity: 0.86;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes finalRealisticElementReveal {
+  0% {
+    opacity: 0.35;
+    filter: sepia(0.28) saturate(0.45) contrast(0.7) brightness(1.18)
+      blur(1.1px);
+  }
+
+  42% {
+    opacity: 0.78;
+    filter: sepia(0.12) saturate(0.78) contrast(0.9) brightness(1.13)
+      blur(0.42px);
+  }
+
+  74% {
+    opacity: 1;
+    filter: sepia(0.02) saturate(1.12) contrast(1.02) brightness(1.07)
+      blur(0.08px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: sepia(0) saturate(1) contrast(1) brightness(1) blur(0);
+  }
+}
+
+@keyframes finalRealisticBloomPop {
+  0% {
+    transform: translateY(18px) scale(0.86) rotate(-1.4deg);
+    opacity: 0.45;
+  }
+
+  44% {
+    transform: translateY(-10px) scale(1.1) rotate(1.1deg);
+    opacity: 0.92;
+  }
+
+  78% {
+    transform: translateY(-4px) scale(1.035) rotate(-0.35deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   FIX FINAL · MP3 + VOLUMEN REAL + MUERTE COLIBRÍ VISIBLE
+   PEGAR HASTA EL FINAL DEL CSS
+========================================================= */
+
+.local-mp3-panel,
+.mp3-final-panel {
+  position: fixed !important;
+  z-index: 999999 !important;
+  right: clamp(12px, 2vw, 24px);
+  bottom: clamp(12px, 2vw, 24px);
+  width: min(330px, 90vw);
+  padding: 13px;
+  border-radius: 20px;
+  background: rgba(255, 248, 231, 0.92);
+  border: 1px solid rgba(98, 74, 52, 0.22);
+  box-shadow:
+    0 16px 36px rgba(58, 39, 24, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  color: rgba(78, 58, 42, 0.92);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.mp3-final-title {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.mp3-final-audio {
+  width: 100%;
+  height: 34px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.mp3-final-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 9px;
+  align-items: center;
+}
+
+.mp3-final-row label,
+.mp3-final-value {
+  font:
+    700 10px/1 "Courier New",
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(93, 62, 45, 0.7);
+}
+
+.mp3-final-volume {
+  width: 100%;
+  accent-color: #9d6a54;
+  cursor: pointer;
+}
+
+.mp3-final-note {
+  margin: 8px 0 0;
+  text-align: center;
+  font:
+    700 10px/1.25 "Courier New",
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(93, 62, 45, 0.62);
+}
+
+/* Glitch visible del cartel */
+.poster.mp3-hard-glitch,
+.poster-stage.mp3-hard-glitch {
+  animation: mp3HardPosterGlitch 1s steps(2, end) both !important;
+}
+
+.poster.mp3-hard-glitch::before,
+.poster-stage.mp3-hard-glitch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 999998;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 4px,
+      rgba(78, 42, 36, 0.34) 5px,
+      transparent 7px 10px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 80, 70, 0.24),
+      transparent 28%,
+      rgba(55, 210, 190, 0.22),
+      transparent 70%
+    );
+  animation: mp3HardScanlines 1.2s steps(4, end) both;
+}
+
+/* Mensaje */
+.mp3-hard-message {
+  position: fixed;
+  z-index: 1000000;
+  left: 50%;
+  bottom: 138px;
+  transform: translateX(-50%);
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 246, 226, 0.94);
+  border: 1px solid rgba(120, 72, 58, 0.24);
+  color: rgba(86, 57, 42, 0.95);
+  font:
+    800 11px/1 "Courier New",
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mp3-hard-message.is-visible {
+  animation: mp3HardMessage 1.15s steps(2, end) both;
+}
+
+/* Fuerza que el colibrí se vea cuando muere */
+.bird-cursor.mp3-force-dead {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1000001 !important;
+  filter: grayscale(0.35) contrast(1.2) brightness(0.86) !important;
+}
+
+.bird-cursor.mp3-force-dead .cursor-image,
+.bird-cursor.mp3-force-dead img {
+  animation: mp3HardBirdDeath 2.55s cubic-bezier(0.34, 0.02, 0.3, 1) forwards !important;
+}
+
+/* Pixel encima del colibrí */
+.mp3-hard-pixel {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 76, 67, 0.35) 0 7px,
+      transparent 7px 13px,
+      rgba(55, 210, 190, 0.26) 13px 19px,
+      transparent 19px 25px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 5px,
+      rgba(61, 43, 28, 0.28) 5px 9px,
+      transparent 9px 15px
+    );
+  filter: blur(0.8px) contrast(1.35);
+  animation: mp3HardBirdPixel 1s steps(5, end) both;
+}
+
+/* Destello cuando muere */
+.bird-cursor.mp3-force-dead .cursor-reaction::after,
+.bird-cursor.mp3-force-dead::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  top: 46%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 210, 0.96),
+    transparent 66%
+  );
+  animation: mp3HardBirdSpark 0.95s ease-out forwards;
+}
+
+@keyframes mp3HardPosterGlitch {
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: none;
+  }
+
+  16% {
+    transform: translateX(-3px);
+    filter: contrast(1.25) saturate(1.24) hue-rotate(8deg);
+  }
+
+  32% {
+    transform: translateX(3px);
+    filter: contrast(1.45) saturate(1.35) blur(0.45px);
+  }
+
+  52% {
+    transform: translateX(-2px);
+    filter: contrast(1.28) saturate(1.18);
+  }
+
+  74% {
+    transform: translateX(2px);
+    filter: contrast(1.14) brightness(1.1);
+  }
+}
+
+@keyframes mp3HardScanlines {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  18%,
+  76% {
+    opacity: 0.85;
+    transform: translateY(4px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes mp3HardBirdPixel {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.92);
+  }
+
+  18% {
+    opacity: 0.95;
+    transform: translate(-5px, 2px) scale(1.05);
+  }
+
+  40% {
+    opacity: 0.86;
+    transform: translate(6px, -2px) scale(1.16);
+  }
+
+  70% {
+    opacity: 0.48;
+    transform: translate(-3px, 4px) scale(1.32);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1.55);
+  }
+}
+
+@keyframes mp3HardBirdDeath {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    filter: grayscale(0) brightness(1);
+    opacity: 1;
+  }
+
+  14% {
+    transform: translate3d(8px, -7px, 0) rotate(24deg) scale(1.1);
+    filter: grayscale(0.55) brightness(0.95);
+    opacity: 1;
+  }
+
+  34% {
+    transform: translate3d(-12px, 38px, 0) rotate(92deg) scale(0.92);
+    filter: grayscale(1) brightness(0.72);
+    opacity: 0.95;
+  }
+
+  68% {
+    transform: translate3d(16px, 190px, 0) rotate(164deg) scale(0.72);
+    filter: grayscale(1) brightness(0.55);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translate3d(24px, 310px, 0) rotate(232deg) scale(0.48);
+    filter: grayscale(1) brightness(0.42);
+    opacity: 0;
+  }
+}
+
+@keyframes mp3HardBirdSpark {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+
+  34% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(4.6);
+  }
+}
+
+@keyframes mp3HardMessage {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+
+  18%,
+  76% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+}
+
+/* =========================================================
+   VOLUMEN TRANSPARENTE · PARA VER MORIR AL COLIBRÍ ALV
+   Pegar hasta el final del CSS
+========================================================= */
+
+.mp3-final-panel,
+.local-mp3-panel {
+  background: rgba(255, 248, 231, 0.12) !important;
+  border: 1px solid rgba(98, 74, 52, 0.08) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(2px) !important;
+  opacity: 0.28 !important;
+  transition:
+    opacity 180ms ease,
+    background 180ms ease,
+    backdrop-filter 180ms ease,
+    transform 180ms ease !important;
+}
+
+/* Al pasar el cursor se ve para poder usarlo */
+.mp3-final-panel:hover,
+.mp3-final-panel:focus-within,
+.local-mp3-panel:hover,
+.local-mp3-panel:focus-within {
+  opacity: 0.92 !important;
+  background: rgba(255, 248, 231, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow:
+    0 12px 28px rgba(58, 39, 24, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Texto más sutil */
+.mp3-final-title,
+.mp3-final-note,
+.mp3-final-row label,
+.mp3-final-value,
+.local-mp3-title,
+.local-mp3-note {
+  opacity: 0.55 !important;
+}
+
+/* Audio nativo casi transparente */
+.mp3-final-audio,
+.local-mp3-audio {
+  opacity: 0.25 !important;
+  filter: grayscale(1) sepia(0.15) contrast(0.85) !important;
+  transition:
+    opacity 180ms ease,
+    filter 180ms ease !important;
+}
+
+.mp3-final-panel:hover .mp3-final-audio,
+.mp3-final-panel:focus-within .mp3-final-audio,
+.local-mp3-panel:hover .local-mp3-audio,
+.local-mp3-panel:focus-within .local-mp3-audio {
+  opacity: 0.85 !important;
+  filter: none !important;
+}
+
+/* Slider propio más visible que el audio, pero limpio */
+.mp3-final-volume {
+  opacity: 0.65 !important;
+  accent-color: rgba(126, 83, 64, 0.72) !important;
+}
+
+.mp3-final-panel:hover .mp3-final-volume,
+.mp3-final-panel:focus-within .mp3-final-volume {
+  opacity: 1 !important;
+}
+
+/* Que el mensaje del glitch sí destaque */
+.mp3-hard-message {
+  background: rgba(255, 246, 226, 0.72) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+/* =========================================================
+   POLINIZACIÓN DEL COLIBRÍ · FLORES ACTIVADAS + ESTELA
+   Pegar hasta el final del CSS
+========================================================= */
+
+.pollination-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 140;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pollination-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pollination-path {
+  fill: none;
+  stroke: rgba(214, 159, 72, 0.68);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 9;
+  filter: drop-shadow(0 0 5px rgba(255, 228, 160, 0.6))
+    drop-shadow(0 0 11px rgba(223, 164, 68, 0.22));
+  animation: pollenPathFlow 1.6s linear infinite;
+}
+
+.pollination-path-glow {
+  fill: none;
+  stroke: rgba(255, 231, 170, 0.3);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: blur(4px);
+}
+
+/* Flor ya polinizada */
+.flower.pollinated {
+  z-index: 160 !important;
+}
+
+.flower.pollinated::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18%;
+  border-radius: 50%;
+  opacity: 0.72;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 233, 165, 0.78),
+    transparent 63%
+  );
+  filter: blur(3px);
+  animation: pollinatedAura 2.6s ease-in-out infinite alternate;
+}
+
+.flower.pollinated .flower-image,
+.flower.pollinated img {
+  filter: saturate(1.18) brightness(1.08)
+    drop-shadow(0 0 9px rgba(255, 220, 135, 0.48))
+    drop-shadow(0 8px 12px rgba(61, 43, 28, 0.14)) !important;
+}
+
+/* Polvo/partículas */
+.pollen-particle {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  z-index: 145;
+  width: var(--size, 6px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      circle at 34% 30%,
+      rgba(255, 255, 255, 0.94),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle,
+      rgba(255, 219, 126, 0.96),
+      rgba(214, 148, 54, 0.52) 68%,
+      transparent 70%
+    );
+  box-shadow:
+    0 0 8px rgba(255, 224, 143, 0.64),
+    0 0 18px rgba(234, 176, 72, 0.28);
+  transform: translate(-50%, -50%);
+  animation: pollenFloat var(--dur, 1.4s) cubic-bezier(0.18, 0.88, 0.22, 1)
+    forwards;
+}
+
+.pollen-spark {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  z-index: 146;
+  width: var(--size, 4px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: rgba(255, 242, 190, 0.95);
+  box-shadow:
+    0 0 8px rgba(255, 236, 167, 0.88),
+    0 0 18px rgba(255, 211, 117, 0.42);
+  animation: pollenSpark var(--dur, 1.2s) ease-out forwards;
+}
+
+/* Mini recompensa cuando ya conectaste varias flores */
+.pollination-bloom-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 175;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(255, 237, 170, 0.86),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 26% 72%,
+      rgba(255, 198, 165, 0.38),
+      transparent 24%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 0 34%,
+      rgba(255, 255, 255, 0.48) 50%,
+      transparent 66%
+    );
+}
+
+.poster.pollination-complete .pollination-bloom-flash,
+.poster-stage.pollination-complete .pollination-bloom-flash {
+  animation: pollinationRewardFlash 1.9s ease-out forwards;
+}
+
+.poster.pollination-complete .title img,
+.poster.pollination-complete .title .art,
+.poster-stage.pollination-complete .title img,
+.poster-stage.pollination-complete .title .art {
+  animation: pollinationTitlePulse 1.35s cubic-bezier(0.18, 0.95, 0.2, 1) both !important;
+}
+
+.poster.pollination-complete .flower.pollinated img,
+.poster.pollination-complete .flower.pollinated .flower-image,
+.poster-stage.pollination-complete .flower.pollinated img,
+.poster-stage.pollination-complete .flower.pollinated .flower-image {
+  animation: pollinationFlowerCelebrate 1.25s cubic-bezier(0.18, 0.95, 0.2, 1)
+    both !important;
+}
+
+.pollination-counter {
+  position: absolute;
+  z-index: 178;
+  left: 50%;
+  top: 3.2%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255, 246, 221, 0.74);
+  border: 1px solid rgba(132, 90, 54, 0.18);
+  color: rgba(91, 62, 42, 0.84);
+  font:
+    800 10px/1 "Courier New",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.pollination-counter.is-visible {
+  animation: pollinationCounterPop 1.25s ease-out forwards;
+}
+
+/* Keyframes */
+
+@keyframes pollenPathFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes pollinatedAura {
+  0% {
+    opacity: 0.42;
+    transform: scale(0.94);
+  }
+
+  100% {
+    opacity: 0.86;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pollenFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.35);
+  }
+
+  18% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--dx, 30px), var(--dy, -40px)) scale(var(--end-scale, 1.15));
+  }
+}
+
+@keyframes pollenSpark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.25);
+  }
+
+  24% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--dx, 18px), var(--dy, -24px)) rotate(180deg) scale(1.4);
+  }
+}
+
+@keyframes pollinationRewardFlash {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  34% {
+    opacity: 0.82;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes pollinationTitlePulse {
+  0% {
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+
+  42% {
+    transform: scale(1.12) translateY(-8px);
+    filter: brightness(1.18) drop-shadow(0 0 14px rgba(255, 221, 144, 0.58));
+  }
+
+  100% {
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes pollinationFlowerCelebrate {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  36% {
+    transform: scale(1.16) rotate(2.5deg);
+  }
+
+  68% {
+    transform: scale(1.08) rotate(-1.2deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pollinationCounterPop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) scale(0.92);
+  }
+
+  22%,
+  74% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-5px) scale(0.98);
+  }
+}
+
+/* =========================================================
+   INTERACCIÓN FINAL · ALETEO BRUSCO + GORE RESET
+   Pegar hasta el final del CSS
+========================================================= */
+
+/* Capa de ráfaga/pétalos */
+.gust-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 185;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gust-particle {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: var(--size, 7px);
+  height: calc(var(--size, 7px) * 0.55);
+  border-radius: 80% 14% 80% 14%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      circle at 35% 35%,
+      rgba(255, 244, 220, 0.9),
+      transparent 35%
+    ),
+    rgba(230, 147, 116, 0.72);
+  box-shadow:
+    0 0 8px rgba(255, 217, 143, 0.42),
+    0 0 16px rgba(208, 102, 78, 0.2);
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  animation: gustParticleFly var(--dur, 0.9s) cubic-bezier(0.18, 0.9, 0.22, 1)
+    forwards;
+}
+
+/* Ráfaga visual */
+.poster.gust-surge,
+.poster-stage.gust-surge {
+  animation: gustPosterShake 0.68s steps(2, end) both !important;
+}
+
+.poster.gust-surge .base-layer .art,
+.poster.gust-surge .main-piece .art,
+.poster.gust-surge .flower img,
+.poster.gust-surge .flower-image,
+.poster-stage.gust-surge .base-layer .art,
+.poster-stage.gust-surge .main-piece .art,
+.poster-stage.gust-surge .flower img,
+.poster-stage.gust-surge .flower-image {
+  animation: gustElementBend 0.82s cubic-bezier(0.18, 0.95, 0.2, 1) both !important;
+  transform-origin: center center !important;
+}
+
+/* Lianas más dramáticas con el viento */
+.poster.gust-surge .vine-left .art,
+.poster.gust-surge .vine-left img,
+.poster-stage.gust-surge .vine-left .art,
+.poster-stage.gust-surge .vine-left img {
+  animation: gustVineLeft 0.9s cubic-bezier(0.18, 0.95, 0.2, 1) both !important;
+}
+
+.poster.gust-surge .vine-right .art,
+.poster.gust-surge .vine-right img,
+.poster-stage.gust-surge .vine-right .art,
+.poster-stage.gust-surge .vine-right img {
+  animation: gustVineRight 0.9s cubic-bezier(0.18, 0.95, 0.2, 1) both !important;
+}
+
+/* Colibrí muerto por movimiento brusco */
+.bird-cursor.gust-bird-dead {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 1000002 !important;
+  filter: grayscale(0.38) contrast(1.18) brightness(0.84) !important;
+}
+
+.bird-cursor.gust-bird-dead .cursor-image,
+.bird-cursor.gust-bird-dead img {
+  animation: gustBirdDeath 2.45s cubic-bezier(0.34, 0.02, 0.3, 1) forwards !important;
+}
+
+.gust-bird-pixel {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 72, 68, 0.38) 0 7px,
+      transparent 7px 13px,
+      rgba(55, 215, 195, 0.27) 13px 19px,
+      transparent 19px 25px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 5px,
+      rgba(61, 43, 28, 0.3) 5px 9px,
+      transparent 9px 15px
+    );
+  filter: blur(0.8px) contrast(1.35);
+  animation: gustBirdPixel 1s steps(5, end) both;
+}
+
+.bird-cursor.gust-bird-dead::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  top: 46%;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 210, 0.96),
+    transparent 66%
+  );
+  animation: gustBirdSpark 0.95s ease-out forwards;
+}
+
+/* Contador de muertes */
+.death-counter-badge {
+  position: fixed;
+  z-index: 1000003;
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 246, 226, 0.78);
+  border: 1px solid rgba(120, 72, 58, 0.22);
+  color: rgba(86, 57, 42, 0.9);
+  font:
+    800 11px/1 "Courier New",
+    monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.death-counter-badge.is-visible {
+  animation: deathCounterPop 1.2s steps(2, end) both;
+}
+
+/* =========================
+   MODO GORE / RESET
+========================= */
+
+body.gore-reset-mode {
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      rgba(130, 0, 0, 0.38) 0 12%,
+      transparent 46%
+    ),
+    radial-gradient(circle at 50% 54%, #2b0507 0, #160304 54%, #050101 100%) !important;
+  overflow: hidden;
+}
+
+body.gore-reset-mode::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000004;
+  pointer-events: none;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      transparent 0 34%,
+      rgba(0, 0, 0, 0.72) 78%
+    ),
+    linear-gradient(180deg, rgba(94, 0, 0, 0.48), rgba(0, 0, 0, 0.62));
+  animation: gorePulse 3s ease-in-out both;
+}
+
+body.gore-reset-mode::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000005;
+  pointer-events: none;
+  opacity: 0.46;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.18) 0 3px,
+    rgba(116, 0, 0, 0.26) 4px,
+    transparent 8px 12px
+  );
+  animation: goreScan 0.18s steps(2, end) infinite;
+}
+
+.poster.gore-reset-mode,
+.poster-stage.gore-reset-mode {
+  filter: hue-rotate(-32deg) saturate(2.8) contrast(1.45) brightness(0.62)
+    grayscale(0.12) !important;
+  animation: gorePosterCollapse 3s steps(2, end) both !important;
+}
+
+.poster.gore-reset-mode .art,
+.poster.gore-reset-mode .flower img,
+.poster.gore-reset-mode .flower-image,
+.poster-stage.gore-reset-mode .art,
+.poster-stage.gore-reset-mode .flower img,
+.poster-stage.gore-reset-mode .flower-image {
+  filter: hue-rotate(-38deg) saturate(3.1) contrast(1.55) brightness(0.58) !important;
+}
+
+.gore-reset-message {
+  position: fixed;
+  z-index: 1000006;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: rgba(40, 0, 0, 0.7);
+  border: 1px solid rgba(255, 80, 70, 0.35);
+  color: rgba(255, 218, 205, 0.95);
+  font:
+    900 13px/1 "Courier New",
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow:
+    0 0 22px rgba(150, 0, 0, 0.45),
+    inset 0 0 18px rgba(255, 80, 70, 0.1);
+}
+
+.gore-reset-message.is-visible {
+  animation: goreMessage 3s steps(2, end) both;
+}
+
+/* Keyframes */
+
+@keyframes gustParticleFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) rotate(var(--r, 0deg))
+      scale(0.35);
+  }
+
+  18% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate(var(--dx, 120px), var(--dy, -30px))
+      rotate(calc(var(--r, 0deg) + 520deg)) scale(var(--end-scale, 1.2));
+  }
+}
+
+@keyframes gustPosterShake {
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: none;
+  }
+
+  20% {
+    transform: translateX(calc(var(--gust-x, 1) * -2px));
+    filter: contrast(1.08) saturate(1.08);
+  }
+
+  42% {
+    transform: translateX(calc(var(--gust-x, 1) * 3px));
+    filter: contrast(1.18) saturate(1.14) blur(0.25px);
+  }
+
+  68% {
+    transform: translateX(calc(var(--gust-x, 1) * -1px));
+  }
+}
+
+@keyframes gustElementBend {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  38% {
+    transform: translate(
+        calc(var(--gust-x, 1) * 12px),
+        calc(var(--gust-y, 0) * 7px)
+      )
+      rotate(calc(var(--gust-x, 1) * 3deg)) scale(1.045);
+  }
+
+  72% {
+    transform: translate(
+        calc(var(--gust-x, 1) * -4px),
+        calc(var(--gust-y, 0) * -2px)
+      )
+      rotate(calc(var(--gust-x, 1) * -1.2deg)) scale(1.015);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes gustVineLeft {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  42% {
+    transform: translateX(calc(var(--gust-x, 1) * 16px))
+      rotate(calc(var(--gust-x, 1) * 5deg)) scale(1.04);
+  }
+
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes gustVineRight {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  42% {
+    transform: translateX(calc(var(--gust-x, 1) * 16px))
+      rotate(calc(var(--gust-x, 1) * -5deg)) scale(1.04);
+  }
+
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes gustBirdPixel {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.92);
+  }
+
+  18% {
+    opacity: 0.95;
+    transform: translate(-5px, 2px) scale(1.05);
+  }
+
+  40% {
+    opacity: 0.86;
+    transform: translate(6px, -2px) scale(1.16);
+  }
+
+  70% {
+    opacity: 0.48;
+    transform: translate(-3px, 4px) scale(1.32);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1.55);
+  }
+}
+
+@keyframes gustBirdDeath {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    filter: grayscale(0) brightness(1);
+    opacity: 1;
+  }
+
+  16% {
+    transform: translate3d(8px, -7px, 0) rotate(24deg) scale(1.1);
+    filter: grayscale(0.55) brightness(0.95);
+    opacity: 1;
+  }
+
+  36% {
+    transform: translate3d(-12px, 42px, 0) rotate(96deg) scale(0.92);
+    filter: grayscale(1) brightness(0.72);
+    opacity: 0.95;
+  }
+
+  70% {
+    transform: translate3d(16px, 200px, 0) rotate(166deg) scale(0.72);
+    filter: grayscale(1) brightness(0.55);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translate3d(24px, 320px, 0) rotate(236deg) scale(0.48);
+    filter: grayscale(1) brightness(0.42);
+    opacity: 0;
+  }
+}
+
+@keyframes gustBirdSpark {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+
+  34% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(4.6);
+  }
+}
+
+@keyframes deathCounterPop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+
+  18%,
+  76% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-7px);
+  }
+}
+
+@keyframes gorePulse {
+  0% {
+    opacity: 0;
+    filter: blur(0);
+  }
+
+  28% {
+    opacity: 0.9;
+    filter: blur(0.4px);
+  }
+
+  100% {
+    opacity: 0.74;
+    filter: blur(1px);
+  }
+}
+
+@keyframes goreScan {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes gorePosterCollapse {
+  0%,
+  100% {
+    transform: translateX(0) scale(1);
+  }
+
+  16% {
+    transform: translateX(-4px) scale(1.01);
+  }
+
+  32% {
+    transform: translateX(4px) scale(1.005);
+  }
+
+  54% {
+    transform: translateX(-2px) scale(1.015);
+  }
+
+  78% {
+    transform: translateX(2px) scale(0.995);
+  }
+}
+
+@keyframes goreMessage {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+
+  20%,
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}

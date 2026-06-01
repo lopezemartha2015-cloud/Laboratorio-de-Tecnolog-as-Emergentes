@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La vie est belle · Cartel interactivo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="experience">
+      <p class="instruction">
+        Explora con el colibrí: poliniza flores, sube el volumen o mueve rápido
+        el cursor para alterar el cartel
+      </p>
+
+      <main
+        class="poster"
+        id="poster"
+        aria-label="Cartel botánico interactivo La vie est belle"
+      >
+        <h1 class="screen-reader-only">La vie est belle</h1>
+
+        <!-- La composición base se conserva intacta para mantener el acomodo original del cartel. -->
+        <div class="base-layer oval" aria-hidden="true">
+          <img class="art breathe" src="assets/base/oval.webp" alt="" />
+        </div>
+
+        <div
+          class="base-layer vine vine-left interactive-static"
+          data-interactive
+          data-strength="0.055"
+          aria-label="Enredadera izquierda"
+        >
+          <img class="art vine-sway" src="assets/base/side-vine.webp" alt="" />
+        </div>
+        <div
+          class="base-layer vine vine-right interactive-static"
+          data-interactive
+          data-strength="0.055"
+          aria-label="Enredadera derecha"
+        >
+          <img
+            class="art vine-sway-mirror"
+            src="assets/base/side-vine.webp"
+            alt=""
+          />
+        </div>
+
+        <div class="base-layer top-peonies" aria-hidden="true">
+          <img
+            class="art drift-one"
+            src="assets/base/top-peonies.webp"
+            alt=""
+          />
+        </div>
+        <div class="base-layer top-lilies" aria-hidden="true">
+          <img class="art drift-two" src="assets/base/top-lilies.webp" alt="" />
+        </div>
+        <div class="base-layer top-orchids" aria-hidden="true">
+          <img
+            class="art drift-three"
+            src="assets/base/top-orchids.webp"
+            alt=""
+          />
+        </div>
+
+        <div class="base-layer bottom-left" aria-hidden="true">
+          <img
+            class="art drift-two"
+            src="assets/base/bottom-left-flowers.webp"
+            alt=""
+          />
+        </div>
+        <div class="base-layer bottom-lotus" aria-hidden="true">
+          <img
+            class="art drift-one"
+            src="assets/base/bottom-lotus.webp"
+            alt=""
+          />
+        </div>
+        <div class="base-layer bottom-right" aria-hidden="true">
+          <img
+            class="art drift-three"
+            src="assets/base/bottom-right-flowers.webp"
+            alt=""
+          />
+        </div>
+
+        <!-- Se llenan con JavaScript: cada flor del ZIP es un elemento independiente e interactivo. -->
+        <div class="individual-flowers" id="individualFlowers"></div>
+
+        <button
+          class="main-piece title"
+          data-interactive
+          data-strength="0.10"
+          aria-label="La vie est belle"
+        >
+          <span class="reaction">
+            <img
+              class="art title-breathe pixel-source"
+              src="assets/base/title.webp"
+              alt="La vie est belle"
+              draggable="false"
+            />
+          </span>
+        </button>
+
+        <div
+          class="failure-notice"
+          id="failureNotice"
+          role="status"
+          aria-live="polite"
+        >
+          <span>ERROR</span> · cursor-colibrí desconectado
+        </div>
+
+        <div class="click-flash" id="clickFlash" aria-hidden="true"></div>
+        <div class="paper-noise" aria-hidden="true"></div>
+      </main>
+    </div>
+
+    <!-- Cursor visual: el pico del colibrí funciona como punto del mouse. -->
+    <div class="bird-cursor" id="birdCursor" aria-hidden="true">
+      <span class="reaction cursor-reaction">
+        <img
+          class="cursor-image pixel-source"
+          src="assets/base/hummingbird.webp"
+          alt=""
+          draggable="false"
+        />
+      </span>
+    </div>
+  </body>
+</html>
